@@ -1,0 +1,14 @@
+{
+  //---------- Biome ----------//
+  "biome.enabled": true,
+  "biome.requireConfiguration": true,
+  "[javascript][typescript][jsonc][json][html][css][tailwindcss][svelte][markdown]": {
+    "editor.defaultFormatter": "biomejs.biome",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.biome": "explicit",
+      "source.organizeImports.biome": "explicit"
+      // "source.action.useSortedKeys.biome": "explicit"
+    }
+  }
+}

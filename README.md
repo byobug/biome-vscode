@@ -1,3 +1,9 @@
+# Bug
+
+- Not sure what is going on but enabling `"editor.formatOnSave": true,` in the .vscode/settings.json and then saving a `.svelte` file (i.e. Counter.svelte) deletes the script block entirely.
+- This also happens intermittently for `+page.svelte` file when saving, the whole script block gets deleted.
+- I am using vscode extension biomejs.biome version 3.7.1
+
 # sv
 
 Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
