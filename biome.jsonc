@@ -1,0 +1,214 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": ["ultracite/biome/core", "ultracite/biome/svelte"],
+  "javascript": {
+    "globals": ["Bun"]
+  },
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true,
+    "defaultBranch": "main"
+  },
+  "files": {
+    "includes": [
+      "!!**/linear/**/*",
+      "!!**/raw/**/*",
+      // ignore generated spritemap type files.
+      "!packages/ui/src/icons/app-spritemap.d.ts",
+      "!packages/ui/src/icons/picker-spritemap.d.ts",
+      "!**/proto/**/*",
+      // ignore edra editor (vendored/ported code, needs dedicated cleanup)
+      "!**/edra/**/*"
+      // "!**/project.code-workspace"
+    ]
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "html": {
+    "experimentalFullSupportEnabled": true,
+    "formatter": {
+      "indentScriptAndStyle": true
+    }
+  },
+  "linter": {
+    "rules": {
+      "a11y": {
+        "noSvgWithoutTitle": "off",
+        "useButtonType": "off",
+        "useAltText": "off",
+        "useValidAriaRole": {
+          "level": "error",
+          "options": {
+            "ignoreNonDom": true,
+            "allowInvalidRoles": ["bottom-center"]
+          }
+        }
+      },
+      "complexity": {
+        "useLiteralKeys": "off",
+        "useMaxParams": {
+          "level": "warn",
+          "options": {
+            "max": 6
+          }
+        }
+      },
+      "nursery": {
+        "useSortedClasses": {
+          "level": "warn",
+          "fix": "safe",
+          "options": {
+            "attributes": ["className", "class", "classList"],
+            "functions": ["cn", "cva", "tw", "clsx", "tv"]
+          }
+        }
+      },
+      "performance": {
+        "noAwaitInLoops": "off",
+        "noBarrelFile": "off"
+      },
+      "style": {
+        "useFilenamingConvention": "off",
+        "useConsistentTypeDefinitions": {
+          "level": "warn",
+          "options": {
+            "style": "type"
+          }
+        }
+      },
+      "suspicious": {
+        "noTsIgnore": "off",
+        "noEmptyBlockStatements": "off",
+        "noUnnecessaryConditions": "off",
+        "noUnknownAtRules": {
+          "level": "warn",
+          "options": {
+            "ignore": []
+          }
+        }
+      }
+    }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "useSortedKeys": "off"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "**/packages.json",
+        "**/tsconfig.json",
+        "**/.vscode/*",
+        "**/svelte-kit.json",
+        "packages/tsconfig/*",
+        "**/turbo.jsonc",
+        "**/knip.json"
+      ],
+      "json": {
+        "parser": {
+          "allowComments": true,
+          "allowTrailingCommas": true
+        }
+      }
+    },
+    {
+      "includes": ["packages/cal/src/**/*.svelte", "packages/cal/src/**/*.ts"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "useFocusableInteractive": "off",
+            "useSemanticElements": "off"
+          },
+          "style": {
+            "noNonNullAssertion": "off"
+          },
+          "suspicious": {
+            "noExplicitAny": "off",
+            "noUnusedExpressions": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/app.d.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noNamespace": "off",
+            "useConsistentTypeDefinitions": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "packages/ui/src/**/index.ts",
+        "packages/ai/src/**/index.ts"
+      ],
+      "linter": {
+        "rules": {
+          "performance": {
+            "noBarrelFile": "off",
+            "noNamespaceImport": "off"
+          },
+          "style": {
+            "noExportedImports": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "packages/ui/src/**/*.svelte",
+        "packages/ui/src/**/*.ts",
+        "packages/ai/src/**/*.svelte"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "useBlockStatements": "off",
+            "noParameterProperties": "off",
+            "noNonNullAssertion": "off",
+            "noRestrictedGlobals": "off"
+          },
+          "a11y": {
+            // TODO: Revisit and fix
+            "useValidAriaRole": "off"
+          },
+          "suspicious": {
+            "noExplicitAny": "off",
+            "noUnusedExpressions": "off",
+            "noDocumentCookie": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.svelte"],
+      "linter": {
+        "rules": {
+          "performance": {
+            "noNamespaceImport": "off"
+          },
+          "suspicious": {
+            "noAssignInExpressions": "off",
+            // TODO open issue in biome to recognize use of element in 'bind:this', i.e. see turnstile.svelte `  let element: HTMLDivElement;`
+            "noUnassignedVariables": "off"
+          },
+          // TODO: Remove after issue addressed: https://github.com/biomejs/biome/issues/10103
+          "correctness": {
+            "noUnusedVariables": "off"
+          }
+        }
+      }
+    }
+  ]
+}
